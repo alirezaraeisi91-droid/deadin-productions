@@ -1,0 +1,6 @@
+{
+  "name": "سایه‌های تیمارستان",
+  "description": "یک بازی ترسناک سه‌بعدی اول‌شخص تحت وب با گرافیک واقع‌گرایانه، نورپردازی پویا، صدای فراگیر و هوش مصنوعی شکارچی در یک تیمارستان متروکه.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

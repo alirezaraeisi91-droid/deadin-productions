@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    background-color: #050708;
+    font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  canvas {
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+.safe-pad {
+  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-right: max(1rem, env(safe-area-inset-right));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  padding-left: max(1rem, env(safe-area-inset-left));
+}
+
+.font-horror-title {
+  font-family: "Lalezar", "Noto Naskh Arabic", "Vazirmatn", sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.font-en-horror-title {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  letter-spacing: 0.14em;
+}
+
+.title-shadow-horror {
+  text-shadow:
+    0 2px 18px rgba(184, 42, 32, 0.55),
+    0 8px 34px rgba(0, 0, 0, 0.92);
+}
+
+.font-tabular {
+  font-family: "IBM Plex Mono", "Vazirmatn", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horror-animate {
+    animation: none !important;
+    transition: none !important;
+  }
+}

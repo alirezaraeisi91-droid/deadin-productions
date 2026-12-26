@@ -1,0 +1,26 @@
+THE PARTY — Ultra Horror & High-FPS Upgrade Notes
+
+1. Frame Rate Unlock & Real Performance Optimizations (zero quality loss):
+   - Removed the artificial 30 FPS cap in HorrorEngine.ts (runs smoothly at native 60 / 90 / 120 / 144Hz+).
+   - Replaced the per-frame CPU dust particle loop & GPU buffer upload with a zero-CPU GPU ShaderMaterial (320 glowing floating motes).
+   - Froze static house geometry matrices (matrixAutoUpdate = false) after level construction so Three.js skips redundant matrix multiplications every frame.
+   - Smart shadow-map invalidation: updates the full PCFSoftShadowMap only when the camera/flashlight, a door, or the monster actually moves.
+   - Eliminated per-frame Vector3 allocations in monster jumpscare positioning and closure allocations in wall-collision steering probes.
+   - Replaced per-frame forEach closures on house/living/window lights with indexed for-loops and cached TV glow color hex.
+   - Added a subtle live FPS badge in the gameplay HUD.
+
+2. Graphics & Cinematic Presentation Upgrade:
+   - Upgraded HorrorPostShader with lightweight single-pass micro-clarity sharpening, deeper filmic S-curve contrast, split-tone abyssal horror color grading, dynamic VHS tear/scanline glitch bursts, and fear-driven chromatic aberration + vignette pulse.
+   - Increased HiDPI pixel ratio cap from 1.5 to 1.75 for sharper rendering.
+   - Tuned ACESFilmic tone mapping exposure (1.08), RoomEnvironment intensity (0.50), and bloom threshold/strength for richer specular highlights on porcelain, wood, brass, and practical bulbs.
+   - Added dynamic claustrophobic FOV breathing (tightens during fear/blackouts, widens when sprinting).
+
+3. Scarier Horror Atmosphere & Monster Presence:
+   - Added two new synthesized Web Audio terror stingers: playSubBoom() (deep cinematic sub-bass hit) and playMetallicScrape() (eerie metallic screech).
+   - Tightened ambient scare pacing and added lightning-triggered sub-bass booms and visual flashes.
+   - Added subtle Dutch-angle camera roll when fear spikes.
+   - Added eerie flashlight sputter when the monster stalks within 6.4m even outside blackouts.
+   - Intensified monster eye flare, aura/rim light pulsing, head spasm, and jaw clatter during close stalking and chases.
+   - Enhanced jumpscare glitch & camera roll shake.
+
+Preserved: existing menu, 14-chapter story, Persian/English UI, dialogue, checkpoints, mobile touch controls, and level progression.
